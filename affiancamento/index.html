@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il tuo percorso fino all'esame</title>
+<meta name="claude:search" content="Infografica verticale su fondo blu scuro con i sei servizi del percorso di preparazione all'esame: programma personalizzato, simulazioni, tecniche di apprendimento, videolezioni, supporto H24 e piattaforma di studio. Ogni servizio è un riquadro colorato con il suo valore in euro e in fondo il valore complessivo. Si legge come una scheda offerta o un volantino.">
+<style>
+  /* Colori del brand classico: navy #0C1D38, anello oro #D8B364, nodi #3FD3DE / #EF4C9B / #F5C93B. Niente sfumature. */
+  :root{--bg:#0C1D38;--surface:#12294B;--ink:#EEF5FD;--muted:#9FB6D4;--line:#25416B;
+    --ciano:#3FD3DE;--rosa:#EF4C9B;--giallo:#F5C93B;--oro:#D8B364}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);display:flex;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+  .card{width:1080px;max-width:100%;padding:56px 60px 52px;display:flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:16px}
+  .brand svg{width:72px;height:72px;flex:none}
+  .brand span{font-size:30px;font-weight:800;letter-spacing:-.4px}
+  h1{font-size:76px;line-height:1;margin-top:30px;font-weight:900;text-transform:uppercase;letter-spacing:-1px}
+  h1 span{color:var(--oro)}
+  .lead{margin-top:18px;font-size:28px;line-height:1.3;color:var(--muted);font-weight:600}
+  .lead b{color:var(--ink)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+  .box{background:var(--surface);border:2px solid var(--line);border-top:8px solid var(--c);border-radius:24px;padding:22px 24px 20px;display:flex;flex-direction:column;--c:var(--oro)}
+  .box.wide{grid-column:1 / -1}
+  .box.c1{--c:var(--oro)}.box.c2{--c:var(--ciano)}.box.c3{--c:var(--rosa)}.box.c4{--c:var(--giallo)}.box.c5{--c:var(--ciano)}.box.c6{--c:var(--oro)}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .box h2{font-size:28px;line-height:1.1;font-weight:900;text-transform:uppercase;color:var(--c)}
+  .ico{font-size:34px;line-height:1;margin-right:10px}
+  .val{flex:none;background:var(--c);color:var(--bg);font-weight:900;font-size:20px;padding:7px 14px;border-radius:999px;white-space:nowrap}
+  .box p{margin-top:12px;font-size:20px;line-height:1.35;color:var(--muted);font-weight:500}
+  .box ul{list-style:none;margin-top:12px}
+  .box li{font-size:20px;line-height:1.3;font-weight:650;padding-left:26px;position:relative;margin-bottom:8px}
+  .box li::before{content:"";position:absolute;left:2px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+  .box li em{font-style:normal;color:var(--c)}
+  .bonus{margin-top:14px;border:2px dashed var(--c);border-radius:16px;padding:12px 16px;font-size:20px;line-height:1.3;font-weight:800}
+  .bonus span{color:var(--c)}
+  .tot{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--oro);color:var(--bg);border-radius:24px;padding:22px 30px}
+  .tot b{font-size:34px;font-weight:900;text-transform:uppercase;line-height:1.05}
+  .tot span{font-size:44px;font-weight:900;white-space:nowrap}
+  .foot{margin-top:28px;font-size:27px;line-height:1.35;font-weight:700;text-align:center}
+  .foot span{color:var(--oro)}
+
+  /* Nuove sezioni */
+  .sec{margin-top:44px}
+  .tag{display:inline-block;background:var(--oro);color:var(--bg);font-weight:900;font-size:20px;text-transform:uppercase;letter-spacing:.5px;padding:6px 16px;border-radius:999px}
+  .sec h3{margin-top:14px;font-size:44px;line-height:1.05;font-weight:900;text-transform:uppercase;letter-spacing:-.5px}
+  .sec h3 span{color:var(--oro)}
+  .tre{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .tre .box{padding:18px 20px}
+  .tre .box h2{font-size:20px}
+  .big{margin-top:10px;font-size:30px;line-height:1.15;font-weight:900;color:var(--ink)}
+  .fond{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  .fond .box h2{font-size:24px;color:var(--ink);text-transform:none}
+  .fond .box .ruolo{margin-top:8px;font-size:19px;font-weight:800;color:var(--c)}
+  .team{margin-top:16px}
+  .slot{margin-top:16px;border:3px dashed var(--c,var(--oro));border-radius:20px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:20px;font-weight:800;color:var(--muted);line-height:1.3;background:var(--surface)}
+  .slot b{display:block;color:var(--c,var(--oro));font-size:22px;text-transform:uppercase;margin-bottom:6px}
+  .due{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .pill3{display:flex;gap:14px;margin-top:22px}
+  .pill3 div{flex:1;text-align:center;font-size:26px;font-weight:900;text-transform:uppercase;padding:18px 10px;border-radius:20px;background:var(--c);color:var(--bg)}
+  .pill3 .p1{--c:var(--ciano)}.pill3 .p2{--c:var(--rosa)}.pill3 .p3{--c:var(--giallo)}
+  .risolv{margin-top:14px;text-align:center;font-size:26px;font-weight:800}
+  .risolv span{color:var(--oro)}
+  .num{margin-top:30px;display:flex;align-items:center;gap:26px;border:3px solid var(--oro);border-radius:28px;padding:22px 30px}
+  .num strong{font-size:96px;line-height:1;font-weight:900;color:var(--oro);white-space:nowrap}
+  .num p{font-size:26px;line-height:1.3;font-weight:700}
+  .num p small{display:block;margin-top:6px;font-size:20px;color:var(--muted);font-weight:600}
+  .strada{margin-top:36px;background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:28px 26px 22px}
+  .strada svg{width:100%;height:auto;display:block;margin-top:14px}
+  .strada .arrow{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s ease-in-out infinite}
+  .strada .head{opacity:0;animation:head 5s ease-in-out infinite}
+  .strada .goal{transform-origin:center;transform-box:fill-box;animation:pulse 5s ease-in-out infinite}
+  @keyframes draw{0%{stroke-dashoffset:1}70%,100%{stroke-dashoffset:0}}
+  @keyframes head{0%,68%{opacity:0}74%,100%{opacity:1}}
+  @keyframes pulse{0%,70%{transform:scale(1)}80%{transform:scale(1.18)}90%,100%{transform:scale(1)}}
+  .shot{margin-top:16px;border-radius:20px;overflow:hidden;border:3px solid var(--c,var(--oro));background:#FAF9F7}
+  .shot img{display:block;width:100%;height:auto}
+  .note{padding:22px 24px 18px;border-radius:8px;color:#17191c;font-family:Caveat,"Bradley Hand","Segoe Script",cursive;font-size:34px;font-weight:700;line-height:1.05;position:relative}
+  .note i{display:flex;width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--bg);align-items:center;justify-content:center;font:900 26px -apple-system,Arial,sans-serif;margin-bottom:12px}
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .notes .n1{background:#D3F5F8;--c:var(--ciano);transform:rotate(-1.5deg)}.notes .n2{background:#FCDCEB;--c:var(--rosa);transform:rotate(1.2deg)}.notes .n3{background:#FFF1B8;--c:var(--giallo);transform:rotate(-.8deg)}
+  .quotes{columns:2;column-gap:14px;margin-top:16px}
+  .due>div{grid-column:1/-1}
+  .due>div:first-child .shot{border-width:4px}
+  .due>div:first-child .box{padding:22px 26px}
+  .due>div:first-child .box h2{font-size:30px}
+  .notes[style]{grid-template-columns:repeat(3,1fr)!important}
+  .res,.tst{columns:3}
+  .quotes img{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:14px;break-inside:avoid;border:2px solid var(--line)}
+
+  /* Percorso (dalla slide «Basta confusione») */
+  .strada{margin-top:40px;padding:0;background:none;border:0}
+  .strada h3{font-size:36px;font-weight:900;text-transform:uppercase;line-height:1.05;margin-bottom:16px}
+  .strada h3 span{color:var(--oro)}
+  .perc{position:relative;container-type:inline-size;width:100%;aspect-ratio:16/9;background:#0C1D38;border:2px solid var(--line);border-radius:28px;overflow:hidden}
+  .perc canvas{position:absolute;inset:0;width:100%;height:100%}
+  .perc .t{position:absolute;margin:0;color:#C5CFDE}
+  .perc .mono{font-family:"IBM Plex Mono","Courier New",monospace;text-transform:uppercase;letter-spacing:.15em}
+  .perc .tabs{position:absolute;left:40.5%;top:10.9%;width:52.8%;display:flex;gap:.6cqw}
+  .perc .tabs p{flex:1;letter-spacing:.04em;overflow:hidden;margin:0;text-align:center;font-size:1.15cqw;line-height:2.4cqw;height:2.6cqw;border-radius:1.3cqw;border:.1cqw solid #34507c;color:#8fa2c0;white-space:nowrap}
+  .perc .tabs p.on{background:#3FD3DE;border-color:#3FD3DE;color:#0C1D38;font-weight:700;box-shadow:0 0 2cqw rgba(63,211,222,.5)}
+  .perc h4{position:absolute;left:6.7%;top:10%;margin:0;font-size:5.4cqw;line-height:1.02;letter-spacing:-.2cqw;font-weight:700;color:#FBFAF8}
+  .perc h4 span{color:#3FD3DE}
+  .perc .sub{left:6.7%;top:26%;width:50%;font-size:1.67cqw;line-height:1.3}
+  .perc .kick{left:6.7%;top:11.9%;font-size:1.25cqw;color:#3FD3DE}
+  .perc .nota{left:6.7%;top:79.5%;font-family:Caveat,"Bradley Hand","Segoe Script",cursive;font-size:2.9cqw;font-weight:600;transform:rotate(-3deg);transform-origin:left;color:#b7c3da}
+  .perc .nota small{display:block;font-size:1.15cqw;letter-spacing:.15em;text-transform:uppercase;font-family:"IBM Plex Mono","Courier New",monospace;color:#8fa2c0}
+  .perc .goal{right:3.2%;top:37%;width:20%;text-align:center;font-size:1.5cqw;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#D8B364}
+  .perc .route{position:absolute;inset:0;width:100%;height:100%}
+  .perc canvas{z-index:1;pointer-events:none}
+  .perc .st,.perc .lb,.perc .luca,.perc .t{z-index:2}
+  .perc .st{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;aspect-ratio:1}
+  .perc .st b{font-family:"IBM Plex Mono","Courier New",monospace;font-weight:700;line-height:1;color:#0C1D38}
+  .perc .ic svg{width:52%;height:52%}
+  .perc .st[style*="Gratuita"]{aspect-ratio:auto}
+  .perc .lb{position:absolute}.perc .lb p{margin:0}
+  .perc .lb p+p{margin-top:.3cqw}
+  .perc .luca{position:absolute;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 20%;border:.2cqw solid #3FD3DE;background:#e8edf5;box-shadow:0 0 2.6cqw rgba(63,211,222,.7)}
+  @media(max-width:760px){.strada h3{font-size:26px}.perc h4{font-size:6.4cqw}.perc .tabs p{font-size:1.5cqw}}
+  @media(prefers-reduced-motion:reduce){.strada .arrow{animation:none;stroke-dashoffset:0}.strada .head{animation:none;opacity:1}.strada .goal{animation:none}}
+  @media(max-width:760px){.tre,.fond,.due,.notes,.notes[style]{grid-template-columns:minmax(0,1fr)!important}.quotes,.res,.tst{columns:1}.note{font-size:30px}.pill3{flex-direction:column}.num{flex-direction:column;text-align:center}.num strong{font-size:64px}.sec h3{font-size:30px}.card{padding:32px 18px}h1{font-size:44px}.grid{grid-template-columns:minmax(0,1fr)}.top{flex-wrap:wrap}.tot{flex-wrap:wrap}.tot span{font-size:32px}.lead,.foot{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">
+    <svg viewBox="5 3.5 54 54" fill="none" role="img" aria-label="Portale dei Futuri Medici"><path d="M21 51 A22 22 0 1 1 43 51" stroke="#D8B364" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="22" r="4.2" fill="#3FD3DE"/><circle cx="24" cy="36" r="4.2" fill="#EF4C9B"/><circle cx="40" cy="36" r="4.2" fill="#F5C93B"/></svg>
+    <span>Portale dei Futuri Medici</span>
+  </div>
+
+  <h1>Il tuo percorso<br><span>fino all'esame</span></h1>
+  <p class="lead">Non ti lasciamo solo davanti a dispense e simulazioni: <b>cosa studiare, come farlo e come superare le difficoltà</b>, passo dopo passo.</p>
+
+
+  <div class="sec">
+    <span class="tag">1 · Il punto di partenza</span>
+    <div class="tre">
+      <div class="box c1"><h2>Un obiettivo</h2><div class="big">Entrare a Medicina</div></div>
+      <div class="box c2"><h2>Cosa ci serve</h2><div class="big">Tre 18 ai 3 appelli</div></div>
+      <div class="box c3"><h2>Cosa ci manca</h2><div class="big">Un metodo per farlo</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="tag">2 · Perché il Portale</span>
+    <h3>Un progetto didattico per <span>migliorare la vita degli studenti di Medicina</span></h3>
+    <div class="fond">
+      <div class="box c1"><h2>Luca Pelliccia</h2><div class="ruolo">Fondatore · CEO</div><p>Studente di Medicina alla Federico II.</p></div>
+      <div class="box c3"><h2>Matteo Piazzo</h2><div class="ruolo">Fondatore</div><p>Campione di memoria e formatore di apprendimento efficace da 10 anni.</p></div>
+      <div class="box c2"><h2>Dr. Fabrizio M. Bucci</h2><div class="ruolo">Fondatore</div><p>Medico Chirurgo, specializzando in Chirurgia Generale.</p></div>
+    </div>
+    <div class="box c4 wide team">
+      <div class="top"><h2><span class="ico">👥</span>Il team</h2><div class="val">+200 studenti aiutati</div></div>
+      <p><b style="color:var(--ink)">Federica Lazzari</b> e <b style="color:var(--ink)">Giovanni Marchese</b>, direttori della formazione specifica per Medicina dal 2020.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="tag">3 · Perché conosciamo i vostri problemi</span>
+    <div class="due">
+      <div>
+        <div class="box c2"><h2>Perché ci siamo passati</h2></div>
+        <div class="shot" style="--c:var(--ciano)"><img src="img-infografica/luca-prima-dopo.png" alt="Il libretto di Luca: 4 esami in tre anni prima, 15 esami con il metodo e l'IA dopo"></div>
+      </div>
+      <div>
+        <div class="box c3"><h2>Perché ve l'abbiamo chiesto</h2></div>
+        <div class="quotes pain"><img src="img-infografica/p-14.png" alt="Messaggio di uno studente"><img src="img-infografica/p-16.png" alt="Messaggio di uno studente"><img src="img-infografica/p-17.png" alt="Messaggio di uno studente"><img src="img-infografica/p-18.png" alt="Messaggio di uno studente"><img src="img-infografica/p-20.png" alt="Messaggio di uno studente"><img src="img-infografica/p-21.png" alt="Messaggio di uno studente"><img src="img-infografica/p-22.png" alt="Messaggio di uno studente"><img src="img-infografica/p-24.png" alt="Messaggio di uno studente"><img src="img-infografica/p-25.png" alt="Messaggio di uno studente"><img src="img-infografica/p-27.png" alt="Messaggio di uno studente"><img src="img-infografica/p-28.png" alt="Messaggio di uno studente"><img src="img-infografica/p-29.png" alt="Messaggio di uno studente"></div>
+      </div>
+    </div>
+    <p class="lead" style="text-align:center;margin-top:26px"><b>Problemi per tutti:</b></p>
+    <div class="notes"><div class="note n1"><i>1</i>«Non so da dove iniziare.»</div><div class="note n2"><i>2</i>«Mi sembra di imparare a memoria.»</div><div class="note n3"><i>3</i>«Studio tutto il giorno e non mi ricordo nulla.»</div></div>
+    <div class="pill3"><div class="p1">Organizzazione</div><div class="p2">Comprensione</div><div class="p3">Memorizzazione</div></div>
+    <p class="risolv">Proprio quelli che <span>risolviamo</span>.</p>
+
+    <div class="num">
+      <strong>8.000+</strong>
+      <p>studenti a cui abbiamo regalato gli appunti di tutte le materie<small>tra settembre e novembre 2026</small></p>
+    </div>
+    <div class="quotes tst"><img src="img-infografica/t1.png" alt="Testimonianza"><img src="img-infografica/t2.png" alt="Testimonianza"><img src="img-infografica/t3.png" alt="Testimonianza"><img src="img-infografica/t4.png" alt="Testimonianza"><img src="img-infografica/t5.png" alt="Testimonianza"><img src="img-infografica/t10.png" alt="Testimonianza"><img src="img-infografica/t11.png" alt="Testimonianza"><img src="img-infografica/t12.png" alt="Testimonianza"><img src="img-infografica/t13.png" alt="Testimonianza"><img src="img-infografica/t14.png" alt="Testimonianza"><img src="img-infografica/t15.png" alt="Testimonianza"><img src="img-infografica/t16.png" alt="Testimonianza"><img src="img-infografica/t17.png" alt="Testimonianza"><img src="img-infografica/t18.png" alt="Testimonianza"><img src="img-infografica/t19.png" alt="Testimonianza"><img src="img-infografica/t20.png" alt="Testimonianza"><img src="img-infografica/t21.png" alt="Testimonianza"><img src="img-infografica/t22.png" alt="Testimonianza"><img src="img-infografica/t23.png" alt="Testimonianza"><img src="img-infografica/t24.png" alt="Testimonianza"><img src="img-infografica/t25.png" alt="Testimonianza"><img src="img-infografica/t26.png" alt="Testimonianza"><img src="img-infografica/t27.png" alt="Testimonianza"></div>
+  </div>
+
+  <div class="sec">
+    <span class="tag">Poi il percorso di affiancamento</span>
+    <p class="lead">Abbiamo dedicato <b>il nostro tempo e tutte le nostre competenze</b> agli studenti che si sono fidati di noi.</p>
+  </div>
+
+
+
+  <div class="sec">
+    <span class="tag">Risultati parziali · primo appello</span>
+    <div class="quotes res"><img src="img-infografica/r-26-25-19.png" alt="Fisica 26, Chimica 25, Biologia 19"><img src="img-infografica/r-voti-3-materie.png" alt="Biologia 25, Fisica 21-22, Chimica 17-18"><img src="img-infografica/r-tre-materie.png" alt="Tre materie passate al primo appello"><img src="img-infografica/r-forse-bio-chimica.png" alt="Forse passate Biologia e Chimica"><img src="img-infografica/r-joel.png" alt="Tra 18 e 20"><img src="img-infografica/r-bio-non-passata.png" alt="Biologia non passata, un mese per recuperarla"><img src="img-infografica/risultato-1.png" alt="Fisica fatta tutta senza difficoltà"></div>
+  </div>
+
+  <div class="strada">
+    <h3>La tua strada per la tua <span>prima scelta</span></h3>
+    <div class="perc" role="img" aria-label="Il percorso dalla confusione alla prima scelta: analisi gratuita, piano su misura, call 1-1 con Luca, il percorso con comprensione e memorizzazione, revisione settimanale con Luca">
+      <svg class="route" viewBox="0 0 1920 1080" aria-hidden="true"><defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="1630" y2="0"><stop offset="0" stop-color="#7d90b4"/><stop offset=".12" stop-color="#3FD3DE"/><stop offset=".55" stop-color="#3FD3DE"/><stop offset=".75" stop-color="#f4a6c8"/><stop offset="1" stop-color="#D8B364"/></linearGradient>
+<radialGradient id="ray" cx="1630" cy="505" r="190" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#fff3cf" stop-opacity=".9"/><stop offset="1" stop-color="#D8B364" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo" cx="1630" cy="505" r="190" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D8B364" stop-opacity=".3"/><stop offset="1" stop-color="#D8B364" stop-opacity="0"/></radialGradient></defs>
+<path d="M150 850C240 850 240 770 330 770C485 770 485 640 640 640C795 640 795 770 950 770C1110 770 1110 625 1270 625C1450 625 1450 505 1630 505" fill="none" stroke="url(#rg)" stroke-width="51" stroke-linecap="round" opacity=".32"/>
+<path d="M150 850C240 850 240 770 330 770C485 770 485 640 640 640C795 640 795 770 950 770C1110 770 1110 625 1270 625C1450 625 1450 505 1630 505" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" opacity=".28"/>
+<path d="M150 850C240 850 240 770 330 770C485 770 485 640 640 640C795 640 795 770 950 770C1110 770 1110 625 1270 625C1450 625 1450 505 1630 505" fill="none" stroke="url(#rg)" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M950 770C1110 770 1110 625 1270 625C1450 625 1450 505 1630 505" transform="translate(0 12)" fill="none" stroke="#EF4C9B" stroke-width="10" opacity=".35"/>
+<path d="M950 770C1110 770 1110 625 1270 625C1450 625 1450 505 1630 505" transform="translate(0 -12)" fill="none" stroke="#F5C93B" stroke-width="10" opacity=".35"/>
+<path d="M950 770C1110 770 1110 625 1270 625C1450 625 1450 505 1630 505" transform="translate(0 12)" fill="none" stroke="#EF4C9B" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M950 770C1110 770 1110 625 1270 625C1450 625 1450 505 1630 505" transform="translate(0 -12)" fill="none" stroke="#F5C93B" stroke-width="3.5" stroke-linecap="round"/>
+<ellipse cx="1270" cy="625" rx="86" ry="86" fill="none" stroke="#3FD3DE" stroke-width="2.5" stroke-dasharray="4 10" stroke-linecap="round" opacity=".8"/>
+<path d="M1331 686l14 -2l-4 13" fill="none" stroke="#3FD3DE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+<circle cx="1630" cy="505" r="190" fill="url(#halo)"/><circle cx="1630" cy="505" r="96" fill="none" stroke="#D8B364" stroke-width="2" opacity=".3"/>
+<g stroke="url(#ray)" stroke-linecap="round" stroke-width="2.2"><path d="M1670 505L1790 505"/><path d="M1664 525L1770 575"/><path d="M1655 540L1730 620"/><path d="M1640 548L1620 650"/><path d="M1620 548L1560 640"/><path d="M1600 540L1520 600"/><path d="M1592 520L1500 530"/><path d="M1590 500L1500 480"/><path d="M1597 482L1530 420"/><path d="M1612 468L1580 380"/><path d="M1640 462L1660 360"/><path d="M1658 470L1740 390"/><path d="M1668 485L1760 460"/></g>
+<polygon points="1630,441 1640.6,494.4 1676,505 1640.6,515.6 1630,569 1619.4,515.6 1584,505 1619.4,494.4" fill="#fff0c2"/><circle cx="1630" cy="505" r="9" fill="#fff"/></svg>
+      <div class="st" style="left:15.104%;top:67.593%;width:4.167%;aspect-ratio:1;background:#3FD3DE;box-shadow:0 0 2.396cqw #3FD3DE99;"><b style="font-size:1.771cqw">1</b></div>
+      <div class="st" style="left:8.333%;top:51.296%;width:8.854%;padding:0.312cqw 0;border-radius:1.042cqw;background:#D8B364;color:#0C1D38;text-align:center;font-size:1.250cqw;letter-spacing:.12em;font-family:'IBM Plex Mono','Courier New',monospace;text-transform:uppercase;letter-spacing:.1em;box-shadow:none;aspect-ratio:auto">Gratuita</div>
+      <div class="lb" style="left:8.333%;top:56.296%;width:15.625%;text-align:left"><p style="font-size:1.146cqw;color:#3FD3DE;font-family:'IBM Plex Mono','Courier New',monospace;text-transform:uppercase;letter-spacing:.1em">Tappa 01</p><p style="font-size:1.771cqw;font-weight:700;line-height:1.1;color:#FBFAF8">Analisi della situazione</p></div>
+      <div class="st" style="left:31.250%;top:55.556%;width:4.167%;aspect-ratio:1;background:#3FD3DE;box-shadow:0 0 2.396cqw #3FD3DE99;"><b style="font-size:1.771cqw">2</b></div>
+      <div class="lb" style="left:31.250%;top:46.296%;width:21.875%;text-align:left"><p style="font-size:1.146cqw;color:#3FD3DE;font-family:'IBM Plex Mono','Courier New',monospace;text-transform:uppercase;letter-spacing:.1em">Tappa 02</p><p style="font-size:1.771cqw;font-weight:700;line-height:1.1;color:#FBFAF8">Piano su misura</p></div>
+      <img class="luca" src="img-infografica/luca.png" alt="Luca" style="left:46.667%;top:66.296%;width:5.625%">
+      <div class="lb" style="left:46.875%;top:77.407%;width:21.875%;text-align:left"><p style="font-size:1.146cqw;color:#3FD3DE;font-family:'IBM Plex Mono','Courier New',monospace;text-transform:uppercase;letter-spacing:.1em">Tappa 03</p><p style="font-size:1.771cqw;font-weight:700;line-height:1.1;color:#FBFAF8">Call 1-1 con Luca</p></div>
+      <div class="st" style="left:63.854%;top:53.796%;width:4.583%;aspect-ratio:1;background:#EF4C9B;box-shadow:0 0 2.396cqw #EF4C9B99;background:linear-gradient(90deg,#EF4C9B 50%,#F5C93B 50%);"><b style="font-size:1.948cqw">4</b></div>
+      <div class="lb" style="left:63.021%;top:39.722%;width:22.396%;text-align:left"><p style="font-size:1.146cqw;color:#EF4C9B;font-family:'IBM Plex Mono','Courier New',monospace;text-transform:uppercase;letter-spacing:.1em">Tappa 04</p><p style="font-size:1.771cqw;font-weight:700;line-height:1.1;color:#FBFAF8">Il percorso</p></div>
+      <div class="st ic" style="left:55.781%;top:62.778%;width:2.812%;background:#EF4C9B;box-shadow:0 0 1.562cqw #EF4C9Bbf"><svg viewBox="0 0 30 30" aria-label="Comprensione"><path d="M15 3a8 8 0 0 0-4.6 14.5c.9.7 1.1 1.4 1.1 2.5h7c0-1.1.2-1.8 1.1-2.5A8 8 0 0 0 15 3z" fill="none" stroke="#FBFAF8" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 24h6M13 27h4" stroke="#FBFAF8" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="st ic" style="left:74.219%;top:50.741%;width:2.812%;background:#F5C93B;box-shadow:0 0 1.562cqw #F5C93Bbf"><svg viewBox="0 0 30 30" aria-label="Memorizzazione"><rect x="9" y="3" width="17" height="13" rx="2.5" fill="none" stroke="#0C1D38" stroke-width="2.6"/><rect x="4" y="11" width="17" height="13" rx="2.5" fill="#F5C93B" stroke="#0C1D38" stroke-width="2.6"/><path d="M8 17h9M8 21h6" stroke="#0C1D38" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+      <div class="lb" style="left:69.792%;top:67.130%;width:17.188%;text-align:left"><p style="font-size:1.146cqw;color:#3FD3DE;font-family:'IBM Plex Mono','Courier New',monospace;text-transform:uppercase;letter-spacing:.1em">Ogni settimana</p><p style="font-size:1.562cqw;font-weight:700;line-height:1.1;color:#FBFAF8">Revisione con Luca</p></div>
+      <div class="lb" style="left:52.083%;top:30.556%;width:27.604%;text-align:right"><p style="font-size:1.146cqw;color:#D8B364;font-family:'IBM Plex Mono','Courier New',monospace;text-transform:uppercase;letter-spacing:.1em">Meta</p><p style="font-size:2.083cqw;font-weight:700;line-height:1.1;color:#FBFAF8">LA <span style="color:#F5C93B">TUA</span> PRIMA SCELTA.</p></div>
+      <div class="lb gruppo" style="left:52.083%;top:86.111%;width:41.667%"><p style="font-size:1.354cqw;font-weight:700;line-height:1.25;color:#FBFAF8"><span style="color:#3FD3DE">+ una chiamata di gruppo a settimana</span> con Luca, in diretta: simulazioni, ripasso e IA per studiare.</p></div>
+      <canvas id="perc-c"></canvas>
+      <h4>Basta confusione<span>.</span></h4>
+      <p class="t sub">Ogni giorno sai cosa studiare e a che punto sei.</p>
+      <p class="t nota">«Non so da dove iniziare.»<small>Una persona su due</small></p>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var c=document.getElementById('perc-c'),x=c.getContext('2d'),W,H,S,dpr;
+    function rs(){var r=c.getBoundingClientRect();dpr=window.devicePixelRatio||1;W=c.width=Math.round(r.width*dpr);H=c.height=Math.round(r.height*dpr);S=W/1920;}
+    addEventListener('resize',function(){rs();if(still)frame(0,0)});rs();
+    var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+    function R(a,b){return a+rnd()*(b-a)}
+    function dot(px,py,r,col,a){var g=x.createRadialGradient(px*S,py*S,0,px*S,py*S,r*S);g.addColorStop(0,'rgba('+col+','+a+')');g.addColorStop(1,'rgba('+col+',0)');x.fillStyle=g;x.beginPath();x.arc(px*S,py*S,r*S,0,6.283);x.fill();}
+    var P=[[150,850],[171,848],[188,844],[203,838],[217,829],[229,820],[240,810],[251,800],[263,791],[277,782],[292,776],[309,772],[330,770],[366,767],[396,760],[422,750],[445,736],[465,721],[485,705],[505,689],[525,674],[548,660],[574,650],[604,643],[640,640],[676,643],[706,650],[732,660],[755,674],[775,689],[795,705],[815,721],[835,736],[858,750],[884,760],[914,767],[950,770],[987,767],[1018,759],[1045,747],[1069,732],[1090,715],[1110,698],[1130,680],[1151,663],[1175,648],[1202,636],[1233,628],[1270,625],[1311,623],[1347,616],[1377,606],[1403,594],[1427,580],[1450,565],[1473,550],[1497,536],[1523,524],[1553,514],[1589,507],[1630,505]],N=P.length-1,O=[150,850];
+    function at(p){var k=p*N,i=Math.floor(k),q=k-i;if(i>=N)return P[N];return [P[i][0]+(P[i+1][0]-P[i][0])*q,P[i][1]+(P[i+1][1]-P[i][1])*q]}
+    function mix(a,b,q){return [Math.round(a[0]+(b[0]-a[0])*q),Math.round(a[1]+(b[1]-a[1])*q),Math.round(a[2]+(b[2]-a[2])*q)]}
+    var C0=[125,144,180],C1=[63,211,222],C2=[244,166,200],C3=[216,179,100];
+    function col(p){var q=p<.1?mix(C0,C1,p/.1):p<.6?C1:p<.8?mix(C1,C2,(p-.6)/.2):mix(C2,C3,(p-.8)/.2);return q.join(',')}
+    /* nuvola di confusione: fogli e punti di domanda attorno alla partenza */
+    var junk=[];for(var i=0;i<70;i++){var a=R(0,6.283),r=R(20,230);junk.push({x:O[0]+Math.cos(a)*r*1.3,y:O[1]+Math.sin(a)*r*.8,rot:R(0,6.283),k:i%3,sc:R(.8,2.2),al:R(.2,.55)})}
+    var tw=[];for(var i=0;i<46;i++)tw.push({x:R(0,1920),y:R(0,1080),p:R(0,6.28),s:R(.4,1.2),r:R(1,2.2)});
+    var m=[];for(var i=0;i<16;i++)m.push({p:i/16,v:R(.011,.018)});
+    var sp=[];for(var i=0;i<34;i++)sp.push({a:R(0,6.28),r:R(30,210),w:R(.12,.3),s:R(1.2,2.6)});
+    function drawJunk(){
+      for(var i=0;i<junk.length;i++){var j=junk[i];x.save();x.translate(j.x*S,j.y*S);x.rotate(j.rot);x.globalAlpha=j.al;x.strokeStyle='#8fa2c0';x.lineWidth=1.6*S*j.sc/1.5;x.lineCap='round';
+        if(j.k==0){x.strokeRect(-9*S*j.sc/1.4,-11*S*j.sc/1.4,18*S*j.sc/1.4,22*S*j.sc/1.4);x.beginPath();x.moveTo(-6*S,-5*S);x.lineTo(6*S,-5*S);x.moveTo(-6*S,-1*S);x.lineTo(4*S,-1*S);x.stroke()}
+        else if(j.k==1){x.font='700 '+(16*j.sc*S)+'px Arial,sans-serif';x.fillStyle='#8fa2c0';x.textAlign='center';x.fillText('?',0,6*S*j.sc)}
+        else{x.beginPath();x.moveTo(-12*S,0);x.bezierCurveTo(-9*S,-5*S,-6*S,5*S,-3*S,0);x.bezierCurveTo(0,-5*S,3*S,5*S,6*S,0);x.bezierCurveTo(8*S,-4*S,10*S,4*S,12*S,0);x.stroke()}
+        x.restore()}
+    }
+    function drawTrail(){
+      x.lineCap='round';x.lineWidth=4*S;
+      for(var i=0;i<N;i++){var p=i/N;x.strokeStyle='rgba('+col(p)+','+(.22+.4*p)+')';x.beginPath();x.moveTo(P[i][0]*S,P[i][1]*S);x.lineTo(P[i+1][0]*S,P[i+1][1]*S);x.stroke()}
+    }
+    function frame(t,dt){
+      x.clearRect(0,0,W,H);
+      for(var i=0;i<tw.length;i++){var s=tw[i],a=.25+.45*Math.max(0,Math.sin(t*s.s+s.p));dot(s.x,s.y,s.r*3.2,'230,238,255',a*.55)}
+      dot(1000,700,820,'63,211,222',.05);dot(1630,505,380,'216,179,100',.07);
+      drawJunk();
+      for(var i=0;i<sp.length;i++){var s=sp[i];s.a+=s.w*.5*dt;s.r-=3.5*dt;if(s.r<22){s.r=210;s.a=R(0,6.28)}
+        dot(O[0]+Math.cos(s.a)*s.r,O[1]+Math.sin(s.a)*s.r*.78,s.s*3,'150,168,204',Math.min(1,(s.r-22)/40)*.42)}
+      for(var i=0;i<m.length;i++){var o=m[i];o.p+=o.v*dt;if(o.p>1)o.p-=1;var q=at(o.p),cc=col(o.p),a=Math.min(1,o.p*8)*Math.min(1,(1-o.p)*10);
+        dot(q[0],q[1],22,cc,.42*a);dot(q[0],q[1],6,'255,255,255',.9*a)}
+      var g=.5+.5*Math.sin(t*1.3);dot(1630,505,120,'216,179,100',.18+.12*g);
+    }
+    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,vis=true;
+    if(still){frame(0,0)}else{
+      try{new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting}).observe(c)}catch(e){}
+      (function loop(ts){requestAnimationFrame(loop);if(document.hidden||!vis||ts-last<33)return;var dt=Math.min(.06,(ts-last)/1000);last=ts;frame(ts/1000,dt)})(0);
+    }
+  })();
+  </script>
+  <div class="grid">
+    <div class="box c1 wide">
+      <div class="top"><h2><span class="ico">📅</span>Programma d'esame personalizzato</h2><div class="val">valore 250€</div></div>
+      <p>Organizziamo insieme tutta la sessione fino al 10 gennaio: argomenti e attività distribuiti sulle tue esigenze, senza rinunciare a Natale e Capodanno.</p>
+      <ul>
+        <li>Call 1-1 con <em>Luca</em> per approvare il programma e partire</li>
+        <li>1 call a settimana con <em>Luca</em> per aggiustare l'organizzazione strada facendo</li>
+      </ul>
+    </div>
+
+    <div class="box c2">
+      <div class="top"><h2><span class="ico">🧪</span>Simulazioni pratiche</h2><div class="val">valore 300€</div></div>
+      <p>Chimica, Fisica e Biologia sulle tipologie di domande della prova.</p>
+      <ul>
+        <li>3 + 1 bonus a settimana</li>
+        <li><em>12 lezioni</em> dal 15 dicembre al 10 gennaio</li>
+        <li>Con i professori <em>Giovanni</em> e <em>Federica</em></li>
+      </ul>
+    </div>
+
+    <div class="box c3">
+      <div class="top"><h2><span class="ico">🧠</span>Tecniche di apprendimento</h2><div class="val">valore 500€</div></div>
+      <p>Il metodo di studio più adatto a te, per ottimizzare il tempo e affrontare gli argomenti con più efficacia.</p>
+      <ul>
+        <li>Consulenza con <em>Matteo Piazzo</em>, campione di memoria e formatore da oltre 10 anni</li>
+        <li>700+ studenti aiutati</li>
+      </ul>
+    </div>
+
+    <div class="box c4">
+      <div class="top"><h2><span class="ico">🎥</span>Videolezioni registrate</h2><div class="val">valore 97€</div></div>
+      <p>Per recuperare e consolidare la teoria con i tuoi tempi.</p>
+      <ul>
+        <li>Drive con tutto il necessario per riprendere ogni nozione subito</li>
+      </ul>
+    </div>
+
+    <div class="box c5">
+      <div class="top"><h2><span class="ico">💬</span>Supporto H24</h2><div class="val">valore ∞</div></div>
+      <p>Non resti mai senza risposta.</p>
+      <ul>
+        <li>Chat privata con tutti i formatori</li>
+        <li>Assistente IA H24 per qualsiasi domanda</li>
+      </ul>
+    </div>
+
+    <div class="box c6 wide">
+      <div class="top"><h2><span class="ico">💻</span>Piattaforma personalizzata</h2><div class="val">valore ∞</div></div>
+      <p>Un unico ambiente di studio con fonti, simulazioni, flashcard, domande, quiz, assistente IA, mappe concettuali e le principali trappole da evitare.</p>
+      <div class="bonus"><span>BONUS DOPO L'APPELLO:</span> tutti gli esami di Medicina caricati, disponibili a vita. Risparmi su libri, PDF e altre risorse.</div>
+    </div>
+  </div>
+
+  <div class="tot"><b>Valore complessivo</b><span>oltre 1.147€ + ∞</span></div>
+
+  <p class="foot">L'obiettivo è semplice: <span>capire cosa studiare, come farlo<br>e arrivare all'esame pronto.</span></p>
+</div>
+</body>
+</html>
